@@ -3,591 +3,971 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVATAR LAB · M3 MONO</title>
+<title>AVATAR STUDIO · M3 MONO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Unbounded:wght@700;800&family=Syne:wght@700;800&family=Rubik+Glitch&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Unbounded:wght@700;800&family=Syne:wght@700;800&family=Rubik+Glitch&family=UnifrakturMaguntia&family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0D0D0E;
-    --surface: #1C1C1F;
-    --surface-high: #26262A;
-    --primary: #FFFFFF;
-    --on-primary: #0D0D0E;
-    --chip-active: #323238;
-    --outline: #3E3E46;
-    --text: #F4F4F6;
-    --text-dim: #9E9EA8;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
-  html, body { background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", sans-serif; min-height: 100vh; }
-  button, input { font-family: inherit; }
-  button:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 20px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-title { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 18px; letter-spacing: .04em; }
-  .brand-badge { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 9px; letter-spacing: .08em; color: var(--text-dim); background: var(--surface-high); border: 1px solid var(--outline); padding: 6px 10px; border-radius: 9999px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-  .card { background: var(--surface); border-radius: 28px; padding: 24px; }
-  .canvas-wrap { border: 1px solid var(--outline); border-radius: 24px; overflow: hidden; background: #080808; aspect-ratio: 1/1; }
-  canvas { display: block; width: 100%; height: 100%; }
-  .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-  .btn { width: 100%; height: 52px; border: none; border-radius: 9999px; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; transition: transform .1s ease, background-color .2s ease, opacity .2s ease; }
-  .btn:active { transform: scale(.98); }
-  .btn.primary { background: var(--primary); color: var(--on-primary); }
-  .btn.primary:hover { background: #e9e9ee; }
-  .btn.outline { background: transparent; border: 1px solid var(--outline); color: var(--text); }
-  .btn.outline:hover { background: var(--surface-high); }
-  .section { margin-bottom: 24px; }
-  .section:last-child { margin-bottom: 0; }
-  .section-title { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--outline); background: transparent; color: var(--text-dim); font-size: 13px; font-weight: 500; cursor: pointer; user-select: none; transition: background-color .2s ease, color .2s ease, border-color .2s ease, padding .2s ease; }
-  .chip:hover { background: var(--surface-high); }
-  .chip.active { background: var(--chip-active); border-color: transparent; color: var(--text); padding-left: 10px; }
-  .chip .check { display: none; font-size: 14px; font-weight: 800; line-height: 1; }
-  .chip.active .check { display: inline; }
-  .field-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--text-dim); }
-  input[type="text"] { width: 100%; height: 48px; border-radius: 12px; border: 1px solid var(--outline); background: transparent; color: var(--text); padding: 0 16px; font-size: 15px; outline: none; }
-  input[type="text"]:focus { border-color: var(--primary); }
-  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 9999px; background: linear-gradient(to right, var(--primary) var(--fill, 50%), var(--surface-high) var(--fill, 50%)); outline: none; cursor: pointer; }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); border: 2px solid var(--bg); cursor: pointer; transition: transform .15s ease; }
-  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
-  input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--primary); border: 2px solid var(--bg); cursor: pointer; }
-  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
-  .switch-text { font-size: 13px; color: var(--text); }
-  .m3-switch { position: relative; width: 52px; height: 32px; flex-shrink: 0; cursor: pointer; }
-  .m3-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .switch-track { position: absolute; inset: 0; border-radius: 9999px; background: var(--surface-high); border: 2px solid var(--outline); box-sizing: border-box; transition: background-color .2s ease, border-color .2s ease; }
-  .switch-thumb { position: absolute; top: 50%; left: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--outline); transform: translateY(-50%); transition: transform .25s cubic-bezier(.2,0,0,1), background-color .2s ease; }
-  .m3-switch input:checked + .switch-track { background: var(--primary); border-color: var(--primary); }
-  .m3-switch input:checked + .switch-track .switch-thumb { transform: translate(20px, -50%); background: var(--on-primary); }
-  @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+:root{
+  --bg:#0D0D0E;--surface:#18181B;--surface-high:#242429;--primary:#FFFFFF;
+  --on-primary:#0D0D0E;--chip-active:#323238;--outline:#3A3A42;
+  --text:#F4F4F6;--text-dim:#9E9EA8;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",sans-serif;min-height:100vh}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-title{font-family:"Unbounded",sans-serif;font-weight:800;font-size:18px;letter-spacing:.04em}
+.brand-badge{font-family:"Unbounded",sans-serif;font-weight:700;font-size:9px;letter-spacing:.08em;color:var(--text-dim);background:var(--surface-high);border:1px solid var(--outline);padding:6px 10px;border-radius:9999px}
+.grid{display:grid;grid-template-columns:minmax(360px,480px) 1fr;gap:20px;align-items:start}
+.left{position:sticky;top:24px}
+.card{background:var(--surface);border-radius:28px;padding:24px;margin-bottom:16px}
+.canvas-wrap{border:1px solid var(--outline);border-radius:24px;overflow:hidden;background:#080808;aspect-ratio:1/1}
+canvas{display:block;width:100%;height:100%}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btn{width:100%;height:52px;border:none;border-radius:9999px;font-family:"Unbounded",sans-serif;font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:transform .1s ease,background-color .2s ease}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.primary:hover{background:#e9e9ee}
+.btn.outline{background:transparent;border:1px solid var(--outline);color:var(--text)}
+.btn.outline:hover{background:var(--surface-high)}
+.btn.small{height:42px;font-size:10px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab-bar{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:thin}
+.tab-bar::-webkit-scrollbar{height:4px}
+.tab-bar::-webkit-scrollbar-thumb{background:var(--outline);border-radius:9999px}
+.tab-chip{flex:0 0 auto;height:36px;padding:0 14px;border-radius:12px;border:1px solid var(--outline);background:transparent;color:var(--text-dim);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.tab-chip:hover{background:var(--surface-high)}
+.tab-chip.active{background:var(--chip-active);border-color:transparent;color:var(--text)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.section-title{font-family:"Unbounded",sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-bottom:14px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:12px;border:1px solid var(--outline);background:transparent;color:var(--text-dim);font-size:13px;font-weight:500;cursor:pointer;user-select:none;transition:background-color .2s,color .2s,border-color .2s,padding .2s}
+.chip:hover{background:var(--surface-high)}
+.chip.active{background:var(--chip-active);border-color:transparent;color:var(--text);padding-left:10px}
+.chip .check{display:none;font-size:14px;font-weight:800;line-height:1}
+.chip.active .check{display:inline}
+.field{margin-top:16px}
+.field:first-of-type{margin-top:0}
+.field-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:var(--text-dim)}
+.field-label .val{color:var(--text);font-family:"JetBrains Mono",monospace;font-size:12px}
+input[type=text]{width:100%;height:48px;border-radius:12px;border:1px solid var(--outline);background:transparent;color:var(--text);padding:0 16px;font-size:15px;outline:none;margin-bottom:10px}
+input[type=text]:focus{border-color:var(--primary)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:9999px;background:linear-gradient(to right,var(--primary) var(--fill,50%),var(--surface-high) var(--fill,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--primary);border:2px solid var(--bg);cursor:pointer;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--primary);border:2px solid var(--bg);cursor:pointer}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.switch-text{font-size:13px;color:var(--text)}
+.m3-switch{position:relative;width:52px;height:32px;flex-shrink:0;cursor:pointer}
+.m3-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-track{position:absolute;inset:0;border-radius:9999px;background:var(--surface-high);border:2px solid var(--outline);box-sizing:border-box;transition:background-color .2s,border-color .2s}
+.switch-thumb{position:absolute;top:50%;left:6px;width:20px;height:20px;border-radius:50%;background:var(--outline);transform:translateY(-50%);transition:transform .25s cubic-bezier(.2,0,0,1),background-color .2s}
+.m3-switch input:checked+.switch-track{background:var(--primary);border-color:var(--primary)}
+.m3-switch input:checked+.switch-track .switch-thumb{transform:translate(20px,-50%);background:var(--on-primary)}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preset-card{background:var(--surface-high);border:1px solid var(--outline);border-radius:16px;padding:14px;text-align:left;color:var(--text);cursor:pointer;transition:border-color .2s,background-color .2s}
+.preset-card:hover{border-color:var(--primary);background:var(--chip-active)}
+.preset-title{font-family:"Unbounded",sans-serif;font-weight:700;font-size:11px;letter-spacing:.04em;margin-bottom:4px}
+.preset-desc{font-size:11px;color:var(--text-dim);line-height:1.35}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.left{position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
-
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-title">AVATAR LAB</div>
+      <div class="brand-title">AVATAR STUDIO</div>
       <div class="brand-badge">M3 MONO EDITION</div>
     </div>
   </header>
 
-  <main class="grid">
-    <section class="card">
-      <div class="canvas-wrap"><canvas id="canvas" width="800" height="800"></canvas></div>
-      <div class="actions">
-        <button class="btn primary" id="downloadBtn" type="button">Скачать PNG (800×800)</button>
-        <button class="btn outline" id="randomBtn" type="button">Случайный стиль</button>
+  <div class="grid">
+    <div class="left">
+      <div class="card">
+        <div class="canvas-wrap" id="canvasWrap"><canvas id="avatar" width="800" height="800"></canvas></div>
+        <div class="actions">
+          <button class="btn primary" id="downloadBtn" type="button">ЭКСПОРТ / СКАЧАТЬ</button>
+          <button class="btn outline" id="resetBtn" type="button">СБРОСИТЬ</button>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <section class="card">
-      <div class="section">
-        <div class="section-title">Текст / Тег</div>
-        <input type="text" id="textInput" value="str3etr0t" maxlength="24" placeholder="Введите ник">
-        <div class="field-label" style="margin-top:16px;"><span>Шрифт</span></div>
-        <div class="chip-row" data-group="font">
-          <button class="chip active" data-value="syne" type="button"><span class="check">✓</span>Syne</button>
-          <button class="chip" data-value="unbounded" type="button"><span class="check">✓</span>Unbounded</button>
-          <button class="chip" data-value="glitch" type="button"><span class="check">✓</span>Rubik Glitch</button>
-          <button class="chip" data-value="gothic" type="button"><span class="check">✓</span>Gothic</button>
+    <div class="right">
+      <div class="card">
+        <div class="tab-bar" id="tabBar">
+          <button class="tab-chip active" data-tab="presets" type="button">Пресеты</button>
+          <button class="tab-chip" data-tab="composition" type="button">Композиция</button>
+          <button class="tab-chip" data-tab="generation" type="button">Генерация</button>
+          <button class="tab-chip" data-tab="elements" type="button">Элементы</button>
+          <button class="tab-chip" data-tab="typography" type="button">Типографика</button>
+          <button class="tab-chip" data-tab="light" type="button">Свет</button>
+          <button class="tab-chip" data-tab="effects" type="button">Эффекты</button>
+          <button class="tab-chip" data-tab="color" type="button">Цветокоррекция</button>
+          <button class="tab-chip" data-tab="frame" type="button">Рамки и HUD</button>
+          <button class="tab-chip" data-tab="params" type="button">Параметры</button>
         </div>
-        <div class="field-label" style="margin-top:16px;"><span>Размер текста</span><span id="sizeVal">120</span></div>
-        <input type="range" id="sizeSlider" min="60" max="180" value="120">
-      </div>
 
-      <div class="section">
-        <div class="section-title">Иконка / Символ</div>
-        <div class="chip-row" data-group="icon">
-          <button class="chip active" data-value="none" type="button"><span class="check">✓</span>Без иконки</button>
-          <button class="chip" data-value="skull" type="button"><span class="check">✓</span>Череп</button>
-          <button class="chip" data-value="cross" type="button"><span class="check">✓</span>Крест</button>
-          <button class="chip" data-value="star" type="button"><span class="check">✓</span>Звезда</button>
-          <button class="chip" data-value="bolt" type="button"><span class="check">✓</span>Молния</button>
-          <button class="chip" data-value="crown" type="button"><span class="check">✓</span>Корона</button>
-          <button class="chip" data-value="crosshair" type="button"><span class="check">✓</span>Прицел</button>
+        <!-- 1 PRESETS -->
+        <div class="tab-panel active" data-panel="presets">
+          <div class="section-title">Готовые заготовки</div>
+          <div class="preset-grid">
+            <button class="preset-card" data-preset="gangster" type="button">
+              <div class="preset-title">Гангстер / Улица</div>
+              <div class="preset-desc">Тяжёлый шрифт, шипы, жёсткий контраст, виньетка, агрессивный свет.</div>
+            </button>
+            <button class="preset-card" data-preset="minimal" type="button">
+              <div class="preset-title">Спокойный / Минимал</div>
+              <div class="preset-desc">Чистый фон, тонкий шрифт, мягкое рассеянное свечение.</div>
+            </button>
+            <button class="preset-card" data-preset="cult" type="button">
+              <div class="preset-title">Дарк Культ</div>
+              <div class="preset-desc">Готика, крест/ореол, высокий контраст, плёночный шум.</div>
+            </button>
+            <button class="preset-card" data-preset="cyber" type="button">
+              <div class="preset-title">Кибер Глитч</div>
+              <div class="preset-desc">Rubik Glitch, хроматическая аберрация, сетка, сканлайны.</div>
+            </button>
+            <button class="preset-card" data-preset="chrome" type="button">
+              <div class="preset-title">Хром / Металл</div>
+              <div class="preset-desc">Металлический градиент текста, блик линзы, радиальный свет.</div>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div class="section">
-        <div class="section-title">Фон</div>
-        <div class="chip-row" data-group="bg">
-          <button class="chip active" data-value="black" type="button"><span class="check">✓</span>Чёрный</button>
-          <button class="chip" data-value="radial" type="button"><span class="check">✓</span>Радиальный</button>
-          <button class="chip" data-value="grid" type="button"><span class="check">✓</span>Сетка</button>
-          <button class="chip" data-value="radar" type="button"><span class="check">✓</span>Радар</button>
+        <!-- 2 COMPOSITION -->
+        <div class="tab-panel" data-panel="composition">
+          <div class="section-title">Текст и фон</div>
+          <input type="text" data-bind="text" maxlength="28" placeholder="Основной ник">
+          <input type="text" data-bind="subtext" maxlength="40" placeholder="Подтекст (опционально)">
+          <div class="field">
+            <div class="field-label"><span>Шрифт</span></div>
+            <div class="chip-row" data-group="font">
+              <button class="chip" data-value="syne" type="button"><span class="check">✓</span>Syne</button>
+              <button class="chip" data-value="unbounded" type="button"><span class="check">✓</span>Unbounded</button>
+              <button class="chip" data-value="glitch" type="button"><span class="check">✓</span>Rubik Glitch</button>
+              <button class="chip" data-value="gothic" type="button"><span class="check">✓</span>Gothic</button>
+              <button class="chip" data-value="archivo" type="button"><span class="check">✓</span>Archivo Black</button>
+              <button class="chip" data-value="mono" type="button"><span class="check">✓</span>JetBrains Mono</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Фон</span></div>
+            <div class="chip-row" data-group="bgType">
+              <button class="chip" data-value="black" type="button"><span class="check">✓</span>Чёрный</button>
+              <button class="chip" data-value="gradient" type="button"><span class="check">✓</span>Градиент</button>
+              <button class="chip" data-value="grid" type="button"><span class="check">✓</span>Кибер-сетка</button>
+              <button class="chip" data-value="waves" type="button"><span class="check">✓</span>Волны</button>
+              <button class="chip" data-value="image" type="button"><span class="check">✓</span>Фото</button>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="row-2" style="margin-top:10px">
+              <button class="btn outline small" id="uploadBtn" type="button">ЗАГРУЗИТЬ ФОТО</button>
+              <button class="btn outline small" id="removeBtn" type="button">УДАЛИТЬ ФОТО</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Позиция X</span><span class="val"></span></div>
+            <input type="range" data-bind="posX" min="-50" max="50" step="1" value="0">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Позиция Y</span><span class="val"></span></div>
+            <input type="range" data-bind="posY" min="-50" max="50" step="1" value="0">
+          </div>
+          <div class="row-2" style="margin-top:12px">
+            <button class="btn outline small" id="centerBtn" type="button">ВЕРНУТЬ В ЦЕНТР</button>
+          </div>
         </div>
-        <div class="section-title" style="margin-top:20px;">Рамка</div>
-        <div class="chip-row" data-group="frame">
-          <button class="chip active" data-value="none" type="button"><span class="check">✓</span>Без рамки</button>
-          <button class="chip" data-value="double" type="button"><span class="check">✓</span>Двойная</button>
-          <button class="chip" data-value="hud" type="button"><span class="check">✓</span>HUD</button>
-          <button class="chip" data-value="edges" type="button"><span class="check">✓</span>Текст</button>
-        </div>
-      </div>
 
-      <div class="section">
-        <div class="section-title">Свет и Эффекты</div>
-        <div class="field-label"><span>Свечение (Glow)</span><span id="glowVal">0</span></div>
-        <input type="range" id="glowSlider" min="0" max="40" value="0">
-        <div class="switch-row">
-          <div class="switch-text">Шум / Зерно</div>
-          <label class="m3-switch"><input type="checkbox" id="noiseSwitch"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+        <!-- 3 GENERATION -->
+        <div class="tab-panel" data-panel="generation">
+          <div class="section-title">Генератор ников</div>
+          <button class="btn primary" id="genBtn" type="button">СГЕНЕРИРОВАТЬ НИК</button>
+          <div class="field">
+            <div class="field-label"><span>Стиль генерации</span></div>
+            <div class="chip-row" data-group="genCat">
+              <button class="chip" data-value="underground" type="button"><span class="check">✓</span>Андеграунд</button>
+              <button class="chip" data-value="dark" type="button"><span class="check">✓</span>Мрак / Культ</button>
+              <button class="chip" data-value="cyber" type="button"><span class="check">✓</span>Кибер</button>
+              <button class="chip" data-value="l33t" type="button"><span class="check">✓</span>L33t</button>
+            </div>
+          </div>
         </div>
-        <div class="switch-row">
-          <div class="switch-text">Хроматическая аберрация</div>
-          <label class="m3-switch"><input type="checkbox" id="chromaSwitch"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+
+        <!-- 4 ELEMENTS -->
+        <div class="tab-panel" data-panel="elements">
+          <div class="section-title">Векторные элементы</div>
+          <div class="chip-row" data-group="element">
+            <button class="chip" data-value="none" type="button"><span class="check">✓</span>Нет</button>
+            <button class="chip" data-value="waves" type="button"><span class="check">✓</span>Волны</button>
+            <button class="chip" data-value="spikes" type="button"><span class="check">✓</span>Шипы</button>
+            <button class="chip" data-value="blades" type="button"><span class="check">✓</span>Клинки</button>
+            <button class="chip" data-value="star" type="button"><span class="check">✓</span>Сюрикен</button>
+            <button class="chip" data-value="cross" type="button"><span class="check">✓</span>Крест</button>
+            <button class="chip" data-value="wire" type="button"><span class="check">✓</span>Проволока</button>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Размер элементов</span><span class="val"></span></div>
+            <input type="range" data-bind="elementSize" min="40" max="200" value="100">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Поворот</span><span class="val"></span></div>
+            <input type="range" data-bind="elementRotate" min="0" max="360" value="0">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Прозрачность</span><span class="val"></span></div>
+            <input type="range" data-bind="elementOpacity" min="0" max="100" value="60">
+          </div>
         </div>
-        <div class="switch-row">
-          <div class="switch-text">Сканлайны (CRT)</div>
-          <label class="m3-switch"><input type="checkbox" id="scanSwitch"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+
+        <!-- 5 TYPOGRAPHY -->
+        <div class="tab-panel" data-panel="typography">
+          <div class="section-title">Типографика и стиль</div>
+          <div class="chip-row" data-group="fillStyle">
+            <button class="chip" data-value="solid" type="button"><span class="check">✓</span>Сплошной</button>
+            <button class="chip" data-value="outline" type="button"><span class="check">✓</span>Контур</button>
+            <button class="chip" data-value="echo" type="button"><span class="check">✓</span>Эхо</button>
+            <button class="chip" data-value="metal" type="button"><span class="check">✓</span>Металл</button>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Размер шрифта</span><span class="val"></span></div>
+            <input type="range" data-bind="fontSize" min="40" max="160" value="100">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Межбуквенный интервал</span><span class="val"></span></div>
+            <input type="range" data-bind="letterSpacing" min="-10" max="30" value="0">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Толщина обводки</span><span class="val"></span></div>
+            <input type="range" data-bind="strokeWidth" min="0" max="20" value="4">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Наклон (Skew)</span><span class="val"></span></div>
+            <input type="range" data-bind="skew" min="-30" max="30" value="0">
+          </div>
         </div>
+
+        <!-- 6 LIGHT -->
+        <div class="tab-panel" data-panel="light">
+          <div class="section-title">Постановка света</div>
+          <div class="chip-row" data-group="lightMode">
+            <button class="chip" data-value="none" type="button"><span class="check">✓</span>Без света</button>
+            <button class="chip" data-value="ambient" type="button"><span class="check">✓</span>Мягкий ореол</button>
+            <button class="chip" data-value="backlight" type="button"><span class="check">✓</span>Прожектор</button>
+            <button class="chip" data-value="flare" type="button"><span class="check">✓</span>Блик линзы</button>
+            <button class="chip" data-value="glow" type="button"><span class="check">✓</span>Glow текста</button>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Интенсивность</span><span class="val"></span></div>
+            <input type="range" data-bind="lightIntensity" min="0" max="100" value="50">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Радиус света</span><span class="val"></span></div>
+            <input type="range" data-bind="lightRadius" min="50" max="500" value="220">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Угол падения</span><span class="val"></span></div>
+            <input type="range" data-bind="lightAngle" min="0" max="360" value="45">
+          </div>
+        </div>
+
+        <!-- 7 EFFECTS -->
+        <div class="tab-panel" data-panel="effects">
+          <div class="section-title">Эффекты</div>
+          <div class="field">
+            <div class="field-label"><span>Виньетка</span><span class="val"></span></div>
+            <input type="range" data-bind="vignette" min="0" max="100" value="0">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Моушен-блюр</span><span class="val"></span></div>
+            <input type="range" data-bind="motionBlur" min="0" max="100" value="0">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Плёночное зерно</span><span class="val"></span></div>
+            <input type="range" data-bind="noise" min="0" max="100" value="0">
+          </div>
+          <div class="switch-row">
+            <div class="switch-text">Хроматическая аберрация</div>
+            <label class="m3-switch"><input type="checkbox" data-bind="chroma"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+          </div>
+          <div class="switch-row">
+            <div class="switch-text">CRT-сканлайны</div>
+            <label class="m3-switch"><input type="checkbox" data-bind="scanlines"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+          </div>
+        </div>
+
+        <!-- 8 COLOR -->
+        <div class="tab-panel" data-panel="color">
+          <div class="section-title">Цветокоррекция</div>
+          <div class="field">
+            <div class="field-label"><span>Экспозиция / Яркость</span><span class="val"></span></div>
+            <input type="range" data-bind="exposure" min="-50" max="50" value="0">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Контраст</span><span class="val"></span></div>
+            <input type="range" data-bind="contrast" min="50" max="200" value="100">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Насыщенность / Ч/Б</span><span class="val"></span></div>
+            <input type="range" data-bind="saturation" min="0" max="100" value="100">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Температура</span><span class="val"></span></div>
+            <input type="range" data-bind="temperature" min="-100" max="100" value="0">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Резкость / Clarity</span><span class="val"></span></div>
+            <input type="range" data-bind="clarity" min="0" max="100" value="0">
+          </div>
+        </div>
+
+        <!-- 9 FRAME -->
+        <div class="tab-panel" data-panel="frame">
+          <div class="section-title">Рамки и HUD</div>
+          <div class="chip-row" data-group="frame">
+            <button class="chip" data-value="none" type="button"><span class="check">✓</span>Нет</button>
+            <button class="chip" data-value="double" type="button"><span class="check">✓</span>Двойная рамка</button>
+            <button class="chip" data-value="sniper" type="button"><span class="check">✓</span>Уголки прицела</button>
+            <button class="chip" data-value="film" type="button"><span class="check">✓</span>Киноплёнка</button>
+            <button class="chip" data-value="tech" type="button"><span class="check">✓</span>Технические метки</button>
+          </div>
+        </div>
+
+        <!-- 10 PARAMS -->
+        <div class="tab-panel" data-panel="params">
+          <div class="section-title">Параметры холста</div>
+          <div class="field">
+            <div class="field-label"><span>Разрешение экспорта</span></div>
+            <div class="chip-row" data-group="resKey">
+              <button class="chip" data-value="512" type="button"><span class="check">✓</span>512×512</button>
+              <button class="chip" data-value="800" type="button"><span class="check">✓</span>800×800</button>
+              <button class="chip" data-value="1080" type="button"><span class="check">✓</span>1080×1080</button>
+              <button class="chip" data-value="1080x1350" type="button"><span class="check">✓</span>1080×1350</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Растяжение текста (Scale X)</span><span class="val"></span></div>
+            <input type="range" data-bind="textScaleX" min="70" max="160" value="100">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Масштаб композиции (Zoom)</span><span class="val"></span></div>
+            <input type="range" data-bind="zoom" min="50" max="150" value="100">
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Формат файла</span></div>
+            <div class="chip-row" data-group="format">
+              <button class="chip" data-value="png" type="button"><span class="check">✓</span>PNG</button>
+              <button class="chip" data-value="jpg" type="button"><span class="check">✓</span>JPG</button>
+            </div>
+          </div>
+        </div>
+
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 </div>
 
 <script>
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-const W = 800, H = 800;
-let noisePattern = null;
+const canvas=document.getElementById('avatar');
+const ctx=canvas.getContext('2d');
+const scene=document.createElement('canvas');
+const sceneCtx=scene.getContext('2d');
 
-const state = {
-  text: 'str3etr0t',
-  font: 'syne',
-  fontSize: 120,
-  icon: 'none',
-  bg: 'black',
-  frame: 'none',
-  glow: 0,
-  noise: false,
-  chroma: false,
-  scanlines: false
+const RES={'512':[512,512],'800':[800,800],'1080':[1080,1080],'1080x1350':[1080,1350]};
+const FONTS={
+  syne:{f:'Syne',w:800},
+  unbounded:{f:'Unbounded',w:800},
+  glitch:{f:'Rubik Glitch',w:400},
+  gothic:{f:'UnifrakturMaguntia',w:400},
+  archivo:{f:'Archivo Black',w:400},
+  mono:{f:'JetBrains Mono',w:700}
 };
 
-const FONTS = {
-  syne: s => `800 ${s}px "Syne", sans-serif`,
-  unbounded: s => `800 ${s}px "Unbounded", sans-serif`,
-  glitch: s => `400 ${s}px "Rubik Glitch", sans-serif`,
-  gothic: s => `400 ${s}px "UnifrakturMaguntia", serif`
+const DEFAULT={
+  resKey:'800',W:800,H:800,
+  text:'str3etr0t',subtext:'',font:'syne',
+  bgType:'black',bgImage:null,
+  posX:0,posY:0,
+  genCat:'underground',
+  element:'none',elementSize:100,elementRotate:0,elementOpacity:60,
+  fillStyle:'solid',fontSize:100,letterSpacing:0,strokeWidth:4,skew:0,
+  lightMode:'none',lightIntensity:50,lightRadius:220,lightAngle:45,
+  vignette:0,motionBlur:0,noise:0,chroma:false,scanlines:false,
+  exposure:0,contrast:100,saturation:100,temperature:0,clarity:0,
+  frame:'none',
+  textScaleX:100,zoom:100,format:'png'
+};
+let state={...DEFAULT};
+
+const FMT={
+  posX:v=>v+'%',posY:v=>v+'%',
+  fontSize:v=>v+'px',letterSpacing:v=>v+'px',strokeWidth:v=>v,
+  skew:v=>v+'°',
+  elementSize:v=>v+'%',elementRotate:v=>v+'°',elementOpacity:v=>v+'%',
+  lightIntensity:v=>v+'%',lightRadius:v=>v+'px',lightAngle:v=>v+'°',
+  vignette:v=>v+'%',motionBlur:v=>v+'%',noise:v=>v+'%',
+  exposure:v=>(v>0?'+':'')+v+'%',
+  contrast:v=>v+'%',saturation:v=>v+'%',
+  temperature:v=>(v>0?'+':'')+v,clarity:v=>v+'%',
+  textScaleX:v=>(v/100).toFixed(2)+'x',
+  zoom:v=>(v/100).toFixed(2)+'x'
 };
 
-function rr(c, x, y, w, h, r) {
-  c.beginPath();
-  c.moveTo(x + r, y);
-  c.arcTo(x + w, y, x + w, y + h, r);
-  c.arcTo(x + w, y + h, x, y + h, r);
-  c.arcTo(x, y + h, x, y, r);
-  c.arcTo(x, y, x + w, y, r);
-  c.closePath();
+const GEN={
+  underground:{
+    roots:['street','block','rot','walk','haze','raw','grim','concrete','dust','slum','dirt','mud','rust','ash','tar','fog','curb','alley','gutter','hood','trap','corner','lane','wire','brick','chain','smoke','soot','scrap','slab','shard','ruin','waste','trash','junk','iron','bolt','nail','spike','barb','blade','shiv','pick','axe','saw','drill','torch','pipe','hose','fuse','coil','cord','rope','mesh','net','web','grid','beam','post','pole','mast','duct','vent','grate','drain','sewer','trench','ditch','pavement','rebar','scaffold','girder','pillar','column','tunnel','subway','rooftop','basement','warehouse','dock','pier','fence','graffiti','spray','stencil','chalk','ink','stain','smear','crack','debris','rubble','wreck'],
+    suffixes:['walk','crawl','rot','drop','fade','kill','slay','cult','mob','clique','tape','wave','core','zone','star','moon','night','dawn','dusk','smoke','haze','fog','glow','shade','flash','spark','wire','grid','void','hex','tomb','grave','bone','blood','venom','plague','decay','mist','ember','ash','dust','street','block','gutter','alley']
+  },
+  dark:{
+    roots:['void','cult','crypt','phantom','hex','shade','ritual','omen','ash','abyss','tomb','curse','shadow','wraith','specter','revenant','occult','sigil','rune','altar','chant','dirge','requiem','elegy','vigil','sacrifice','idol','totem','talisman','amulet','spell','jinx','bane','doom','fate','portent','augur','seer','oracle','prophet','priest','acolyte','zealot','fanatic','martyr','saint','sinner','demon','devil','fiend','imp','ghoul','ghost','spirit','lich','warlock','witch','coven','sabbath','eclipse','moon','dark','night','midnight','dusk','twilight','gloam','umbra','penumbra','chasm','pit','hollow','cavern','catacomb','grave','mausoleum','ossuary','charnel','reliquary','shrine','temple','chapel','cathedral','abbey','cloister','monastery','hermitage','sanctuary','pulpit','nave','vault','sepulcher','sarcophagus','urn','bone','skull','rib','spine','marrow','blood','ichor','bile','venom','poison','toxin','plague','blight','decay','mold','fungus','spore','mist','incense','candle','wax','wick','flame','ember','spark','cinder','coal','pitch','brimstone','sulfur','salt','silver','gold','lead','mercury','ivory','obsidian','onyx','jade','ruby','garnet','amethyst','quartz','crystal','glass','mirror'],
+    suffixes:['walker','crawler','reaper','shade','wraith','specter','phantom','cult','ritual','omen','curse','hex','tomb','crypt','grave','bone','skull','blood','venom','plague','blight','rot','decay','mist','fog','haze','smoke','ember','ash','dusk','dawn','night','moon','star','void','abyss','chasm','pit','hollow','soul','spirit','ghost','demon','fiend','devil','witch','warlock','lich','priest','acolyte','zealot','saint','sinner','martyr','prophet','oracle','seer','augur','fate','doom','bane','jinx','spell','sigil','rune','altar','chant','dirge','requiem','elegy','vigil','shadow','veil']
+  },
+  cyber:{
+    roots:['zero','byte','null','proxy','glitch','neon','static','core','sync','data','pixel','vector','matrix','cipher','node','circuit','signal','quantum','binary','protocol','axon','cortex','neural','wire','holo','android','cyborg','mecha','drone','firewall','encrypt','decrypt','override','bypass','inject','exploit','payload','rootkit','backdoor','zeroday','blackhat','whitehat','greyhat','cyberpunk','neonpunk','steampunk','biopunk','nanopunk','solarpunk','dieselpunk','voidpunk','synthwave','outrun','vaporwave','retrowave','darkwave','coldwave','electrowave','hyperwave','cyber','neon','volt','laser','synth','grid','data','nexus','quantum','binary','protocol','vector','matrix','cipher','axon','cortex','neural','signal','node','circuit','pixel','wire','holo','android','cyborg','mecha','drone','glitch','firewall','encrypt','decrypt','override','bypass','inject','exploit','payload','rootkit','backdoor','zeroday','blackhat','whitehat','greyhat','mod','code','hack','root','shell','ping','port','loop','shift','flux','pulse','wave','byte','sync','core','null','zero','proxy','static'],
+    suffixes:['wave','byte','sync','pulse','core','shift','flux','net','grid','node','wire','code','hack','root','shell','port','ping','loop','mod','data','pixel','vector','matrix','cipher','signal','circuit','neural','cortex','mecha','drone','glitch','proxy','static','quantum','binary','protocol','override','bypass','inject','exploit','payload','rootkit','backdoor','zeroday','blackhat','whitehat','greyhat','neon','volt','laser','synth','nexus','holo','android','cyborg','cyber','core','flux','pulse','wave','node','wire','grid','data','code','loop','shift','sync','byte','null']
+  }
+};
+
+const PRESETS={
+  gangster:{font:'archivo',fillStyle:'solid',element:'spikes',elementSize:110,elementRotate:0,elementOpacity:70,bgType:'black',lightMode:'backlight',lightIntensity:70,lightRadius:220,lightAngle:45,vignette:60,noise:35,chroma:false,scanlines:false,contrast:130,saturation:100,exposure:0,temperature:0,clarity:40,frame:'sniper',textScaleX:110,zoom:105,letterSpacing:2,strokeWidth:4,skew:0,fontSize:96},
+  minimal:{font:'syne',fillStyle:'solid',element:'none',bgType:'gradient',lightMode:'ambient',lightIntensity:35,lightRadius:300,lightAngle:45,vignette:0,noise:0,chroma:false,scanlines:false,contrast:100,saturation:100,exposure:5,temperature:0,clarity:10,frame:'none',textScaleX:100,zoom:100,letterSpacing:6,strokeWidth:4,skew:0,fontSize:90},
+  cult:{font:'gothic',fillStyle:'solid',element:'cross',elementSize:130,elementRotate:0,elementOpacity:50,bgType:'black',lightMode:'ambient',lightIntensity:50,lightRadius:260,lightAngle:45,vignette:70,noise:55,chroma:false,scanlines:false,contrast:140,saturation:0,exposure:-5,temperature:0,clarity:30,frame:'double',textScaleX:100,zoom:100,letterSpacing:4,strokeWidth:4,skew:0,fontSize:96},
+  cyber:{font:'glitch',fillStyle:'solid',element:'wire',elementSize:100,elementRotate:15,elementOpacity:45,bgType:'grid',lightMode:'glow',lightIntensity:60,lightRadius:240,lightAngle:45,vignette:30,noise:25,chroma:true,scanlines:true,contrast:130,saturation:80,exposure:0,temperature:-10,clarity:20,frame:'tech',textScaleX:105,zoom:100,letterSpacing:2,strokeWidth:4,skew:0,fontSize:92},
+  chrome:{font:'unbounded',fillStyle:'metal',element:'blades',elementSize:100,elementRotate:45,elementOpacity:35,bgType:'gradient',lightMode:'flare',lightIntensity:60,lightRadius:220,lightAngle:135,vignette:40,noise:15,chroma:false,scanlines:false,contrast:120,saturation:100,exposure:5,temperature:0,clarity:25,frame:'double',textScaleX:105,zoom:100,letterSpacing:1,strokeWidth:4,skew:0,fontSize:90}
+};
+
+function updateFill(el){
+  const min=parseFloat(el.min),max=parseFloat(el.max),v=parseFloat(el.value);
+  el.style.setProperty('--fill',((v-min)/(max-min)*100)+'%');
 }
 
-function drawBackground() {
-  ctx.save();
-  if (state.bg === 'black') {
-    ctx.fillStyle = '#080808';
-    ctx.fillRect(0, 0, W, H);
-  } else if (state.bg === 'radial') {
-    const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 520);
-    g.addColorStop(0, '#26262c');
-    g.addColorStop(0.55, '#141418');
-    g.addColorStop(1, '#080808');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-    const vg = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 560);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.55)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
-  } else if (state.bg === 'grid') {
-    ctx.fillStyle = '#080808';
-    ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x <= W; x += 40) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+let raf;
+function schedule(){ if(raf) cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{raf=0;render();}); }
+
+let noisePattern=null;
+
+function drawBg(c,W,H){
+  if(state.bgType==='image' && state.bgImage){
+    c.fillStyle='#080808'; c.fillRect(0,0,W,H);
+    const img=state.bgImage;
+    const s=Math.max(W/img.width,H/img.height);
+    const dw=img.width*s,dh=img.height*s;
+    c.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+    return;
+  }
+  if(state.bgType==='gradient'){
+    const g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*0.75);
+    g.addColorStop(0,'#26262c');g.addColorStop(.55,'#141418');g.addColorStop(1,'#080808');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+  } else if(state.bgType==='grid'){
+    const u=Math.min(W,H)/800;
+    c.fillStyle='#080808';c.fillRect(0,0,W,H);
+    const step=40*u;
+    c.strokeStyle='rgba(244,244,246,0.08)';c.lineWidth=1;
+    for(let x=0;x<=W;x+=step){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+    for(let y=0;y<=H;y+=step){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+    c.strokeStyle='rgba(244,244,246,0.18)';
+    c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,H);c.stroke();
+    c.beginPath();c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke();
+  } else if(state.bgType==='waves'){
+    const u=Math.min(W,H)/800;
+    c.fillStyle='#080808';c.fillRect(0,0,W,H);
+    const cx=W/2,cy=H/2;
+    for(let k=1;k<=9;k++){
+      const baseR=40*k*u;
+      c.beginPath();
+      for(let a=0;a<=Math.PI*2+0.05;a+=0.04){
+        const r=baseR+Math.sin(a*3+k*1.7)*14*u+Math.cos(a*5-k)*10*u;
+        const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+        if(a===0)c.moveTo(x,y);else c.lineTo(x,y);
+      }
+      c.closePath();
+      c.strokeStyle=`rgba(244,244,246,${Math.max(0.05,0.28-k*0.025)})`;
+      c.lineWidth=1.2;c.stroke();
     }
-    for (let y = 0; y <= H; y += 40) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  } else {
+    c.fillStyle='#080808';c.fillRect(0,0,W,H);
+  }
+}
+
+function drawLight(c,W,H){
+  const mode=state.lightMode;
+  if(mode==='none'||mode==='glow') return;
+  const u=Math.min(W,H)/800;
+  const inten=state.lightIntensity/100;
+  const rad=state.lightRadius*u;
+  const cx=W/2,cy=H/2;
+  c.save();
+  if(mode==='ambient'){
+    const g=c.createRadialGradient(cx,cy,0,cx,cy,rad);
+    g.addColorStop(0,`rgba(255,255,255,${0.18*inten})`);
+    g.addColorStop(0.5,`rgba(255,255,255,${0.06*inten})`);
+    g.addColorStop(1,'rgba(255,255,255,0)');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+  } else if(mode==='backlight'){
+    const ang=state.lightAngle*Math.PI/180;
+    const ox=Math.cos(ang)*rad*0.15,oy=Math.sin(ang)*rad*0.15;
+    const g=c.createRadialGradient(cx+ox,cy+oy,0,cx+ox,cy+oy,rad);
+    g.addColorStop(0,`rgba(255,255,255,${0.5*inten})`);
+    g.addColorStop(0.35,`rgba(255,255,255,${0.18*inten})`);
+    g.addColorStop(1,'rgba(255,255,255,0)');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+  } else if(mode==='flare'){
+    c.translate(cx,cy);
+    c.rotate(state.lightAngle*Math.PI/180);
+    const g=c.createLinearGradient(0,-rad*0.5,0,rad*0.5);
+    g.addColorStop(0,'rgba(255,255,255,0)');
+    g.addColorStop(0.5,`rgba(255,255,255,${0.35*inten})`);
+    g.addColorStop(1,'rgba(255,255,255,0)');
+    c.fillStyle=g;
+    c.fillRect(-rad*3,-rad*0.5,rad*6,rad);
+  }
+  c.restore();
+}
+
+function drawElement(c,W,H){
+  if(state.element==='none') return;
+  const u=Math.min(W,H)/800;
+  const scale=u*(state.elementSize/100)*(state.zoom/100);
+  c.save();
+  c.translate(W/2,H/2);
+  c.rotate(state.elementRotate*Math.PI/180);
+  c.scale(scale,scale);
+  c.globalAlpha=state.elementOpacity/100;
+  c.strokeStyle='#F4F4F6';c.fillStyle='#F4F4F6';
+  c.lineWidth=6;c.lineCap='round';c.lineJoin='round';
+  const el=state.element;
+  if(el==='waves'){
+    for(let k=1;k<=5;k++){
+      const r=110*k;
+      c.beginPath();
+      for(let a=0;a<=Math.PI*2+0.05;a+=0.05){
+        const rr=r+Math.sin(a*4+k)*24;
+        const x=Math.cos(a)*rr,y=Math.sin(a)*rr;
+        if(a===0)c.moveTo(x,y);else c.lineTo(x,y);
+      }
+      c.closePath();c.lineWidth=8;c.stroke();
     }
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-    ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
-  } else if (state.bg === 'radar') {
-    ctx.fillStyle = '#080808';
-    ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-    ctx.lineWidth = 1.5;
-    [80, 160, 240, 320].forEach(r => {
-      ctx.beginPath(); ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2); ctx.stroke();
-    });
-    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.beginPath(); ctx.arc(W / 2, H / 2, 4, 0, Math.PI * 2); ctx.fill();
+  } else if(el==='spikes'){
+    for(let i=-4;i<=4;i++){
+      const x=i*90;
+      c.beginPath();c.moveTo(x-45,-420);c.lineTo(x,-250);c.lineTo(x+45,-420);c.closePath();c.fill();
+      c.beginPath();c.moveTo(x-45,420);c.lineTo(x,250);c.lineTo(x+45,420);c.closePath();c.fill();
+    }
+  } else if(el==='blades'){
+    const blade=()=>{
+      c.beginPath();
+      c.moveTo(0,-420);c.lineTo(28,-280);c.lineTo(18,220);c.lineTo(0,420);
+      c.lineTo(-18,220);c.lineTo(-28,-280);c.closePath();c.fill();
+    };
+    c.save();c.rotate(-Math.PI/4);blade();c.restore();
+    c.save();c.rotate(Math.PI/4);blade();c.restore();
+    c.beginPath();c.arc(0,0,70,0,Math.PI*2);c.fill();
+  } else if(el==='star'){
+    c.beginPath();
+    for(let i=0;i<16;i++){
+      const a=-Math.PI/2+i*Math.PI/8;
+      const r=i%2===0?260:100;
+      const x=Math.cos(a)*r,y=Math.sin(a)*r;
+      if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+    }
+    c.closePath();c.fill();
+    c.fillStyle='#080808';
+    c.beginPath();c.arc(0,0,38,0,Math.PI*2);c.fill();
+  } else if(el==='cross'){
+    c.lineWidth=36;
+    c.beginPath();c.moveTo(0,-430);c.lineTo(0,430);c.stroke();
+    c.beginPath();c.moveTo(-300,-120);c.lineTo(300,-120);c.stroke();
+  } else if(el==='wire'){
+    for(let k=1;k<=3;k++){
+      c.beginPath();
+      c.ellipse(0,0,340*k/3,180*k/3,0,0,Math.PI*2);
+      c.lineWidth=4;c.stroke();
+    }
+    c.lineWidth=5;
+    for(let i=0;i<18;i++){
+      const a=i*Math.PI*2/18;
+      const x=Math.cos(a)*340,y=Math.sin(a)*180;
+      c.beginPath();
+      c.moveTo(x,y);
+      c.lineTo(x+Math.cos(a+0.5)*34,y+Math.sin(a+0.5)*34);
+      c.stroke();
+    }
   }
-  ctx.restore();
+  c.restore();
 }
 
-function drawFrame() {
+function drawChar(c,ch,x,y,size,strokeW){
+  if(state.fillStyle==='solid'){
+    c.fillStyle='#F4F4F6';c.fillText(ch,x,y);
+  } else if(state.fillStyle==='outline'){
+    c.strokeStyle='#F4F4F6';c.lineWidth=strokeW||1;c.strokeText(ch,x,y);
+  } else if(state.fillStyle==='echo'){
+    c.strokeStyle='rgba(244,244,246,0.85)';c.lineWidth=strokeW||1;
+    const off=size*0.12;
+    c.strokeText(ch,x,y-off);c.strokeText(ch,x,y+off);
+    c.fillStyle='#F4F4F6';c.fillText(ch,x,y);
+  } else if(state.fillStyle==='metal'){
+    const g=c.createLinearGradient(0,y-size*0.6,0,y+size*0.6);
+    g.addColorStop(0,'#ffffff');
+    g.addColorStop(0.35,'#b8b8c0');
+    g.addColorStop(0.5,'#3a3a40');
+    g.addColorStop(0.65,'#b8b8c0');
+    g.addColorStop(1,'#ffffff');
+    c.fillStyle=g;c.fillText(ch,x,y);
+  }
+}
+
+function drawText(c,W,H){
+  const text=state.text||'';
+  const sub=state.subtext||'';
+  const u=Math.min(W,H)/800;
+  const f=FONTS[state.font]||FONTS.syne;
+  const size=state.fontSize*u;
+  const spacing=state.letterSpacing*u;
+  const strokeW=state.strokeWidth*u;
+  const zoom=state.zoom/100;
+  const scaleX=state.textScaleX/100;
+  const cx=W/2 + state.posX/100*W;
+  const cy=H/2 + state.posY/100*H;
+
+  c.save();
+  c.translate(cx,cy);
+  c.transform(1,0,Math.tan(state.skew*Math.PI/180),1,0,0);
+  c.scale(zoom*scaleX,zoom);
+  c.font=`${f.w} ${size}px "${f.f}"`;
+  c.textBaseline='middle';
+  c.textAlign='left';
+
+  const chars=Array.from(text);
+  const widths=chars.map(ch=>c.measureText(ch).width);
+  const totalW=widths.reduce((a,b)=>a+b,0)+spacing*Math.max(0,chars.length-1);
+  const startX=-totalW/2;
+
+  const glowOn=state.lightMode==='glow';
+  if(glowOn){
+    c.shadowColor='rgba(255,255,255,0.9)';
+    c.shadowBlur=state.lightIntensity/100*40*u*zoom;
+  } else {
+    c.shadowBlur=0;
+  }
+
+  function paint(alphaMul,dx=0,dy=0,mode='normal'){
+    c.save();
+    c.globalAlpha=alphaMul;
+    if(mode==='red'){c.fillStyle='rgba(255,50,50,0.55)';c.shadowBlur=0;}
+    else if(mode==='cyan'){c.fillStyle='rgba(50,255,255,0.55)';c.shadowBlur=0;}
+    let x=startX+dx;
+    for(let i=0;i<chars.length;i++){
+      const ch=chars[i],w=widths[i];
+      if(mode==='normal') drawChar(c,ch,x,dy,size,strokeW);
+      else c.fillText(ch,x,dy);
+      x+=w+spacing;
+    }
+    c.restore();
+  }
+
+  if(state.motionBlur>0){
+    const n=6,amt=state.motionBlur/100;
+    for(let i=1;i<=n;i++){
+      const a=amt*(1-i/(n+1))*0.7;
+      paint(a,i*14*u,0);
+    }
+  }
+
+  if(state.chroma){
+    paint(0.5,-4*u,0,'red');
+    paint(0.5,4*u,0,'cyan');
+  }
+
+  paint(1,0,0);
+
+  if(sub){
+    const subSize=Math.max(12*u,size*0.16);
+    c.shadowBlur=0;
+    c.font=`600 ${subSize}px "Plus Jakarta Sans", sans-serif`;
+    c.fillStyle='rgba(244,244,246,0.72)';
+    c.textAlign='center';
+    c.fillText(sub,0,size*0.85);
+  }
+
+  c.restore();
+}
+
+function drawFrame(c,W,H){
+  const u=Math.min(W,H)/800;
+  const f=state.frame;
+  if(f==='none')return;
+  c.save();
+  if(f==='double'){
+    c.strokeStyle='rgba(244,244,246,0.9)';c.lineWidth=2*u;
+    c.strokeRect(30*u,30*u,W-60*u,H-60*u);
+    c.strokeStyle='rgba(244,244,246,0.35)';c.lineWidth=1*u;
+    c.strokeRect(44*u,44*u,W-88*u,H-88*u);
+  } else if(f==='sniper'){
+    const m=36*u,len=70*u;
+    c.strokeStyle='#F4F4F6';c.lineWidth=4*u;
+    c.beginPath();
+    c.moveTo(m,m+len);c.lineTo(m,m);c.lineTo(m+len,m);
+    c.moveTo(W-m-len,m);c.lineTo(W-m,m);c.lineTo(W-m,m+len);
+    c.moveTo(W-m,H-m-len);c.lineTo(W-m,H-m);c.lineTo(W-m-len,H-m);
+    c.moveTo(m+len,H-m);c.lineTo(m,H-m);c.lineTo(m,H-m-len);
+    c.stroke();
+  } else if(f==='film'){
+    c.fillStyle='#F4F4F6';
+    const step=44*u,w=24*u,h=16*u;
+    for(let x=40*u;x<W-30*u;x+=step){c.fillRect(x,20*u,w,h);c.fillRect(x,H-36*u,w,h);}
+    for(let y=40*u;y<H-30*u;y+=step){c.fillRect(20*u,y,h,w);c.fillRect(W-36*u,y,h,w);}
+  } else if(f==='tech'){
+    c.fillStyle='rgba(244,244,246,0.72)';
+    const fs=14*u;
+    c.font=`600 ${fs}px "JetBrains Mono", monospace`;
+    c.textBaseline='middle';
+    c.textAlign='left';
+    c.fillText('RAW // 1:1',40*u,40*u);
+    c.fillText('TC 00:00:13:37',40*u,H-40*u);
+    c.textAlign='right';
+    c.fillText(`${W}×${H}`,W-40*u,40*u);
+    c.fillText('M3 MONO',W-40*u,H-40*u);
+  }
+  c.restore();
+}
+
+function drawPost(c,W,H){
+  const u=Math.min(W,H)/800;
+  if(state.vignette>0){
+    const g=c.createRadialGradient(W/2,H/2,Math.min(W,H)*0.25,W/2,H/2,Math.max(W,H)*0.75);
+    g.addColorStop(0,'rgba(0,0,0,0)');
+    g.addColorStop(1,`rgba(0,0,0,${state.vignette/100})`);
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+  }
+  if(state.noise>0){
+    if(!noisePattern){
+      const nc=document.createElement('canvas');nc.width=nc.height=180;
+      const nx=nc.getContext('2d');
+      const id=nx.createImageData(180,180);
+      for(let i=0;i<id.data.length;i+=4){
+        const v=Math.random()*255|0;
+        id.data[i]=id.data[i+1]=id.data[i+2]=v;
+        id.data[i+3]=Math.random()*90|0;
+      }
+      nx.putImageData(id,0,0);
+      noisePattern=c.createPattern(nc,'repeat');
+    }
+    c.save();
+    c.globalAlpha=state.noise/100;
+    c.fillStyle=noisePattern;
+    c.fillRect(0,0,W,H);
+    c.restore();
+  }
+  if(state.scanlines){
+    c.save();
+    c.fillStyle='rgba(0,0,0,0.28)';
+    const step=Math.max(2,4*u);
+    for(let y=0;y<H;y+=step) c.fillRect(0,y,W,step/2);
+    c.restore();
+  }
+}
+
+function render(){
+  const W=state.W,H=state.H;
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+  if(scene.width!==W||scene.height!==H){scene.width=W;scene.height=H;}
+  const c=sceneCtx;
+  c.clearRect(0,0,W,H);
+  drawBg(c,W,H);
+  drawLight(c,W,H);
+  drawElement(c,W,H);
+  drawText(c,W,H);
+  drawFrame(c,W,H);
+  drawPost(c,W,H);
+
+  ctx.clearRect(0,0,W,H);
   ctx.save();
-  if (state.frame === 'double') {
-    ctx.strokeStyle = 'rgba(244,244,246,0.9)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(28, 28, W - 56, H - 56);
-    ctx.strokeStyle = 'rgba(244,244,246,0.35)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(42, 42, W - 84, H - 84);
-  } else if (state.frame === 'hud') {
-    const m = 32, len = 64;
-    ctx.strokeStyle = '#F4F4F6';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'square';
-    ctx.beginPath();
-    ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
-    ctx.moveTo(W - m - len, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + len);
-    ctx.moveTo(W - m, H - m - len); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m - len, H - m);
-    ctx.moveTo(m + len, H - m); ctx.lineTo(m, H - m); ctx.lineTo(m, H - m - len);
-    ctx.stroke();
-  } else if (state.frame === 'edges') {
-    ctx.fillStyle = 'rgba(244,244,246,0.55)';
-    ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    ctx.fillText('NICKFORGE / AVATAR', 36, 36);
-    ctx.textAlign = 'right';
-    ctx.fillText('MONO EDITION', W - 36, 36);
-    ctx.textAlign = 'left';
-    ctx.fillText('800×800', 36, H - 36);
-    ctx.textAlign = 'right';
-    ctx.fillText('M3', W - 36, H - 36);
-  }
+  const exp=1+state.exposure/100;
+  const con=state.contrast/100;
+  const sat=state.saturation/100;
+  const clar=1+state.clarity/200;
+  ctx.filter=`brightness(${exp}) contrast(${con*clar}) saturate(${sat})`;
+  ctx.drawImage(scene,0,0,W,H);
   ctx.restore();
-}
+  ctx.filter='none';
 
-function drawSkull() {
-  ctx.fillStyle = '#F4F4F6';
-  ctx.beginPath(); ctx.arc(0, -8, 36, 0, Math.PI * 2); ctx.fill();
-  rr(ctx, -24, 16, 48, 30, 10); ctx.fill();
-  ctx.fillStyle = '#0D0D0E';
-  ctx.beginPath(); ctx.arc(-14, -6, 10, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(14, -6, 10, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(0, 8); ctx.lineTo(-6, 20); ctx.lineTo(6, 20); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#0D0D0E';
-  ctx.lineWidth = 2.5;
-  for (let x = -14; x <= 14; x += 9) {
-    ctx.beginPath(); ctx.moveTo(x, 26); ctx.lineTo(x, 40); ctx.stroke();
-  }
-}
-
-function drawCross() {
-  ctx.fillStyle = '#F4F4F6';
-  rr(ctx, -6, -48, 12, 96, 3); ctx.fill();
-  rr(ctx, -30, -18, 60, 12, 3); ctx.fill();
-}
-
-function drawStar() {
-  ctx.fillStyle = '#F4F4F6';
-  ctx.beginPath();
-  for (let i = 0; i < 8; i++) {
-    const a = -Math.PI / 2 + i * Math.PI / 4;
-    const rad = i % 2 === 0 ? 48 : 18;
-    const x = Math.cos(a) * rad;
-    const y = Math.sin(a) * rad;
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#0D0D0E';
-  ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
-}
-
-function drawBolt() {
-  ctx.fillStyle = '#F4F4F6';
-  ctx.beginPath();
-  ctx.moveTo(10, -48);
-  ctx.lineTo(-28, 2);
-  ctx.lineTo(-4, 2);
-  ctx.lineTo(-14, 48);
-  ctx.lineTo(30, -6);
-  ctx.lineTo(6, -6);
-  ctx.closePath();
-  ctx.fill();
-}
-
-function drawCrown() {
-  ctx.fillStyle = '#F4F4F6';
-  ctx.beginPath();
-  ctx.moveTo(-44, 30);
-  ctx.lineTo(-44, 4);
-  ctx.lineTo(-28, 18);
-  ctx.lineTo(-20, -26);
-  ctx.lineTo(-10, 0);
-  ctx.lineTo(0, -34);
-  ctx.lineTo(10, 0);
-  ctx.lineTo(20, -26);
-  ctx.lineTo(28, 18);
-  ctx.lineTo(44, 4);
-  ctx.lineTo(44, 30);
-  ctx.closePath();
-  ctx.fill();
-  ctx.beginPath(); ctx.arc(-20, -26, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(0, -34, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(20, -26, 5, 0, Math.PI * 2); ctx.fill();
-}
-
-function drawCrosshair() {
-  ctx.strokeStyle = '#F4F4F6';
-  ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(-48, 0); ctx.lineTo(-16, 0);
-  ctx.moveTo(16, 0); ctx.lineTo(48, 0);
-  ctx.moveTo(0, -48); ctx.lineTo(0, -16);
-  ctx.moveTo(0, 16); ctx.lineTo(0, 48);
-  ctx.stroke();
-  ctx.fillStyle = '#F4F4F6';
-  ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
-}
-
-function drawIcon() {
-  ctx.save();
-  ctx.translate(W / 2, 250);
-  const sc = 1.5;
-  ctx.scale(sc, sc);
-  if (state.glow > 0) {
-    ctx.shadowColor = 'rgba(255,255,255,0.85)';
-    ctx.shadowBlur = state.glow * 1.2;
-  }
-  switch (state.icon) {
-    case 'skull': drawSkull(); break;
-    case 'cross': drawCross(); break;
-    case 'star': drawStar(); break;
-    case 'bolt': drawBolt(); break;
-    case 'crown': drawCrown(); break;
-    case 'crosshair': drawCrosshair(); break;
-  }
-  ctx.restore();
-}
-
-function drawText() {
-  const maxW = 680;
-  let size = state.fontSize;
-  const fontFn = FONTS[state.font] || FONTS.syne;
-
-  ctx.save();
-  ctx.font = fontFn(size);
-  let w = ctx.measureText(state.text).width;
-  if (w > maxW && w > 0) {
-    size = size * maxW / w;
-    ctx.font = fontFn(size);
-  }
-
-  const y = state.icon === 'none' ? 440 : 500;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  if (state.chroma) {
+  if(state.temperature!==0){
     ctx.save();
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = 'rgba(255,60,60,0.45)';
-    ctx.fillText(state.text, W / 2 - 4, y);
-    ctx.fillStyle = 'rgba(60,255,255,0.45)';
-    ctx.fillText(state.text, W / 2 + 4, y);
+    ctx.globalCompositeOperation='soft-light';
+    const alpha=Math.min(0.35,Math.abs(state.temperature)/100*0.35);
+    ctx.fillStyle=state.temperature>0?`rgba(255,170,70,${alpha})`:`rgba(70,140,255,${alpha})`;
+    ctx.fillRect(0,0,W,H);
     ctx.restore();
   }
-
-  if (state.glow > 0) {
-    ctx.shadowColor = 'rgba(255,255,255,0.85)';
-    ctx.shadowBlur = state.glow * 1.5;
-  }
-
-  ctx.fillStyle = '#F4F4F6';
-  ctx.fillText(state.text, W / 2, y);
-  ctx.restore();
 }
 
-function drawNoise() {
-  if (!noisePattern) {
-    const c = document.createElement('canvas');
-    c.width = 200;
-    c.height = 200;
-    const nctx = c.getContext('2d');
-    const id = nctx.createImageData(200, 200);
-    for (let i = 0; i < id.data.length; i += 4) {
-      const v = Math.random() * 255 | 0;
-      id.data[i] = v;
-      id.data[i + 1] = v;
-      id.data[i + 2] = v;
-      id.data[i + 3] = Math.random() * 90 | 0;
+/* UI */
+function syncUI(){
+  document.querySelectorAll('[data-bind]').forEach(el=>{
+    const b=el.dataset.bind;
+    if(el.type==='range'){
+      el.value=state[b];
+      updateFill(el);
+      const val=el.closest('.field')?.querySelector('.val');
+      if(val){const fn=FMT[b];val.textContent=fn?fn(state[b]):state[b];}
+    } else if(el.type==='checkbox'){
+      el.checked=!!state[b];
+    } else if(el.type==='text'){
+      el.value=state[b]??'';
     }
-    nctx.putImageData(id, 0, 0);
-    noisePattern = ctx.createPattern(c, 'repeat');
-  }
-  ctx.save();
-  ctx.globalAlpha = 0.6;
-  ctx.fillStyle = noisePattern;
-  ctx.fillRect(0, 0, W, H);
-  ctx.restore();
-}
-
-function drawScanlines() {
-  ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.28)';
-  for (let y = 0; y < H; y += 4) {
-    ctx.fillRect(0, y, W, 2);
-  }
-  ctx.restore();
-}
-
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  drawBackground();
-  drawFrame();
-  if (state.icon !== 'none') drawIcon();
-  drawText();
-  if (state.noise) drawNoise();
-  if (state.scanlines) drawScanlines();
-}
-
-/* ---------- UI ---------- */
-const textInput = document.getElementById('textInput');
-const sizeSlider = document.getElementById('sizeSlider');
-const sizeVal = document.getElementById('sizeVal');
-const glowSlider = document.getElementById('glowSlider');
-const glowVal = document.getElementById('glowVal');
-const noiseSwitch = document.getElementById('noiseSwitch');
-const chromaSwitch = document.getElementById('chromaSwitch');
-const scanSwitch = document.getElementById('scanSwitch');
-
-function updateFill(el) {
-  const pct = (el.value - el.min) / (el.max - el.min) * 100;
-  el.style.setProperty('--fill', pct + '%');
-}
-
-document.addEventListener('click', e => {
-  const chip = e.target.closest('.chip');
-  if (!chip) return;
-  const groupEl = chip.closest('[data-group]');
-  if (!groupEl) return;
-  const group = groupEl.dataset.group;
-  groupEl.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  chip.classList.add('active');
-  state[group] = chip.dataset.value;
-  draw();
-});
-
-textInput.addEventListener('input', () => {
-  state.text = textInput.value;
-  draw();
-});
-
-sizeSlider.addEventListener('input', () => {
-  state.fontSize = parseInt(sizeSlider.value, 10);
-  sizeVal.textContent = state.fontSize;
-  updateFill(sizeSlider);
-  draw();
-});
-
-glowSlider.addEventListener('input', () => {
-  state.glow = parseInt(glowSlider.value, 10);
-  glowVal.textContent = state.glow;
-  updateFill(glowSlider);
-  draw();
-});
-
-noiseSwitch.addEventListener('change', () => {
-  state.noise = noiseSwitch.checked;
-  draw();
-});
-
-chromaSwitch.addEventListener('change', () => {
-  state.chroma = chromaSwitch.checked;
-  draw();
-});
-
-scanSwitch.addEventListener('change', () => {
-  state.scanlines = scanSwitch.checked;
-  draw();
-});
-
-document.getElementById('downloadBtn').addEventListener('click', () => {
-  canvas.toBlob(blob => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'avatar-800x800.png';
-    a.click();
-    URL.revokeObjectURL(a.href);
   });
-});
-
-function setChip(group, value) {
-  const row = document.querySelector(`[data-group="${group}"]`);
-  if (!row) return;
-  row.querySelectorAll('.chip').forEach(c => {
-    c.classList.toggle('active', c.dataset.value === value);
+  document.querySelectorAll('[data-group]').forEach(row=>{
+    const g=row.dataset.group;
+    const val=state[g];
+    row.querySelectorAll('.chip').forEach(ch=>{
+      ch.classList.toggle('active',ch.dataset.value===val);
+    });
   });
 }
 
-document.getElementById('randomBtn').addEventListener('click', () => {
-  const fonts = ['syne', 'unbounded', 'glitch', 'gothic'];
-  const icons = ['none', 'skull', 'cross', 'star', 'bolt', 'crown', 'crosshair'];
-  const bgs = ['black', 'radial', 'grid', 'radar'];
-  const frames = ['none', 'double', 'hud', 'edges'];
+function applyResolution(key){
+  state.resKey=key;
+  const r=RES[key]||RES['800'];
+  state.W=r[0];state.H=r[1];
+  canvas.width=state.W;canvas.height=state.H;
+  scene.width=state.W;scene.height=state.H;
+  document.getElementById('canvasWrap').style.aspectRatio=state.W+' / '+state.H;
+  syncUI();
+  schedule();
+}
 
-  state.font = fonts[Math.floor(Math.random() * fonts.length)];
-  state.icon = icons[Math.floor(Math.random() * icons.length)];
-  state.bg = bgs[Math.floor(Math.random() * bgs.length)];
-  state.frame = frames[Math.floor(Math.random() * frames.length)];
-  state.fontSize = 90 + Math.floor(Math.random() * 70);
-  state.glow = Math.floor(Math.random() * 34);
-  state.noise = Math.random() < 0.5;
-  state.chroma = Math.random() < 0.4;
-  state.scanlines = Math.random() < 0.4;
-
-  setChip('font', state.font);
-  setChip('icon', state.icon);
-  setChip('bg', state.bg);
-  setChip('frame', state.frame);
-
-  sizeSlider.value = state.fontSize;
-  sizeVal.textContent = state.fontSize;
-  updateFill(sizeSlider);
-
-  glowSlider.value = state.glow;
-  glowVal.textContent = state.glow;
-  updateFill(glowSlider);
-
-  noiseSwitch.checked = state.noise;
-  chromaSwitch.checked = state.chroma;
-  scanSwitch.checked = state.scanlines;
-
-  draw();
+document.getElementById('tabBar').addEventListener('click',e=>{
+  const btn=e.target.closest('.tab-chip');if(!btn)return;
+  document.querySelectorAll('.tab-chip').forEach(b=>b.classList.toggle('active',b===btn));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===btn.dataset.tab));
 });
 
-/* ---------- INIT ---------- */
-updateFill(sizeSlider);
-updateFill(glowSlider);
+document.addEventListener('click',e=>{
+  const chip=e.target.closest('[data-group] .chip');
+  if(chip){
+    const row=chip.closest('[data-group]');
+    const g=row.dataset.group;
+    const v=chip.dataset.value;
+    if(g==='resKey'){applyResolution(v);return;}
+    state[g]=v;
+    row.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===chip));
+    schedule();
+    return;
+  }
+  const preset=e.target.closest('[data-preset]');
+  if(preset){Object.assign(state,PRESETS[preset.dataset.preset]);syncUI();schedule();}
+});
 
-draw();
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(!el.matches('input[data-bind]'))return;
+  const b=el.dataset.bind;
+  if(el.type==='range'){
+    state[b]=parseFloat(el.value);
+    updateFill(el);
+    const val=el.closest('.field')?.querySelector('.val');
+    if(val){const fn=FMT[b];val.textContent=fn?fn(state[b]):state[b];}
+    schedule();
+  } else if(el.type==='text'){
+    state[b]=el.value;
+    schedule();
+  }
+});
 
-Promise.all([
-  document.fonts.load('800 100px "Syne"'),
-  document.fonts.load('800 100px "Unbounded"'),
-  document.fonts.load('400 100px "Rubik Glitch"'),
-  document.fonts.load('400 100px "UnifrakturMaguntia"')
-]).then(draw).catch(draw);
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.matches('input[type=checkbox][data-bind]')){
+    state[el.dataset.bind]=el.checked;
+    schedule();
+  }
+});
 
-document.fonts.ready.then(draw);
+function leetify(s){
+  const m={e:'3',o:'0',l:'1',a:'4'};
+  return s.split('').map(ch=>{
+    const lo=ch.toLowerCase();
+    if(m[lo]&&Math.random()<0.7)return m[lo];
+    return ch;
+  }).join('');
+}
+
+function genNick(){
+  const cat=state.genCat;
+  let roots,sufs;
+  if(cat==='l33t'){
+    roots=[...GEN.underground.roots,...GEN.dark.roots,...GEN.cyber.roots];
+    sufs=[...GEN.underground.suffixes,...GEN.dark.suffixes,...GEN.cyber.suffixes];
+  } else {
+    roots=GEN[cat]?.roots||GEN.underground.roots;
+    sufs=GEN[cat]?.suffixes||GEN.underground.suffixes;
+  }
+  const r=roots[Math.floor(Math.random()*roots.length)];
+  const s=sufs[Math.floor(Math.random()*sufs.length)];
+  let nick=r+s;
+  if(cat==='l33t'||Math.random()<0.15) nick=leetify(nick);
+  state.text=nick;
+  syncUI();
+  schedule();
+}
+
+document.getElementById('genBtn').addEventListener('click',genNick);
+document.getElementById('centerBtn').addEventListener('click',()=>{
+  state.posX=0;state.posY=0;syncUI();schedule();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  state={...DEFAULT,bgImage:null};
+  document.getElementById('fileInput').value='';
+  applyResolution('800');
+  syncUI();schedule();
+});
+
+const fileInput=document.getElementById('fileInput');
+document.getElementById('uploadBtn').addEventListener('click',()=>fileInput.click());
+fileInput.addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{state.bgImage=img;state.bgType='image';syncUI();schedule();};
+  img.src=URL.createObjectURL(f);
+});
+document.getElementById('removeBtn').addEventListener('click',()=>{
+  state.bgImage=null;fileInput.value='';
+  if(state.bgType==='image')state.bgType='black';
+  syncUI();schedule();
+});
+
+document.getElementById('downloadBtn').addEventListener('click',()=>{
+  const type=state.format==='jpg'?'image/jpeg':'image/png';
+  const ext=state.format==='jpg'?'jpg':'png';
+  canvas.toBlob(blob=>{
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=`avatar-${state.W}x${state.H}.${ext}`;
+    a.click();URL.revokeObjectURL(url);
+  },type,0.92);
+});
+
+/* Fonts + init */
+const fontLoads=[
+  '800 100px "Syne"',
+  '800 100px "Unbounded"',
+  '400 100px "Rubik Glitch"',
+  '400 100px "UnifrakturMaguntia"',
+  '400 100px "Archivo Black"',
+  '700 100px "JetBrains Mono"'
+];
+Promise.all(fontLoads.map(f=>document.fonts.load(f))).then(()=>schedule()).catch(()=>schedule());
+document.fonts.ready.then(()=>schedule());
+
+applyResolution('800');
+syncUI();
+schedule();
 </script>
-
 </body>
 </html>
